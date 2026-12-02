@@ -257,7 +257,7 @@ jobs:
 
   e2e-tests:
     needs: deploy-docker-images
-    uses: bluerobotics/BlueOS/.github/workflows/e2e.yml@master
+    uses: AlejoPm03/BlueOS/.github/workflows/e2e.yml@e2e-frontend-workflow
     with:
       bootstrap-image: bluerobotics/blueos-bootstrap:1.4-dev
       frontend: true
