@@ -75,3 +75,13 @@ Here is an example of how to use the interactive prompt:
 ```
 
 Changes made inside the VM are lost when it stops.
+
+## Run a command against the VM
+
+Anything after `--` runs once BlueOS is ready, with its address in `BLUEOS_URL`, and the VM stops when it ends. The
+exit code is the command's. The CI runs the frontend tests this way:
+
+```bash
+cd tests/e2e
+uv run --env-file .env python -m targets.sil -- sh -c 'curl -s $BLUEOS_URL/version-chooser/v1.0/version/current'
+```
